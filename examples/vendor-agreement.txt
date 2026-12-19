@@ -1,0 +1,7 @@
+Northwind Studio is reviewing a twelve-month software subscription from Cedar Systems. The service covers project management for twenty team members and costs $240 per month, billed annually.
+
+The agreement will automatically renew for another year unless Northwind gives written notice at least 60 days before the renewal date.
+
+Cedar Systems may increase fees at its sole discretion without prior notice. All annual fees are non-refundable, including when Cedar ends the service early.
+
+Northwind assumes unlimited liability for claims arising from use of the service. Cedar may retain customer workspace data indefinitely after termination.

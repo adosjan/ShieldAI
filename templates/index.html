@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="workspace-token" content="{{ csrf }}">
+  <title>ShieldAI · Document review</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body data-live="{{ 'yes' if live else 'no' }}">
+  <aside class="sidebar">
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>Shield<span class="accent">AI</span></span></a>
+    <nav aria-label="Workspace">
+      <a href="#workspace" class="current"><span aria-hidden="true">▤</span> Document review</a>
+      <a href="#privacy"><span aria-hidden="true">◎</span> Privacy</a>
+    </nav>
+    <div class="side-footer"><span class="status-dot"></span> <div><strong>{{ 'Zcash testnet' if testnet else 'Local workspace' }}</strong><small>{{ 'Shielded Orchard payments' if testnet else 'Offline preview available' }}</small></div></div>
+  </aside>
+
+  <main id="workspace">
+    <header class="topbar"><span>Workspace <b>/</b> Document review</span><span class="mode"><i class="status-dot"></i>{{ 'Testnet checkout' if testnet else 'Preview mode' }}</span></header>
+
+    <div class="canvas">
+      <header class="hero">
+        <div><h1>Know what<br>you’re <em>signing.</em></h1><p>Review an agreement for material risks, get a concise summary, and see what to clarify before you sign.</p></div>
+        <div class="hero-art" aria-hidden="true"><div class="paper paper-back"></div><div class="paper"><i></i><span></span><span></span><span></span><b>!</b></div></div>
+      </header>
+
+      <div class="workspace-grid">
+        <section class="panel intake" aria-labelledby="upload-title">
+          <h2 id="upload-title">Review a document</h2>
+          <p class="muted intro">Upload an agreement or start with the sample.</p>
+          <input type="file" id="file" accept=".pdf,.txt,application/pdf,text/plain" class="visually-hidden">
+          <label class="drop" id="drop" for="file">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong id="file-name">Choose a file <span>or drag it here</span></strong>
+            <small>PDF or TXT · up to 4 MB</small>
+          </label>
+          <div class="button-row"><button type="button" id="preview" class="primary" disabled>Run local preview <span aria-hidden="true">→</span></button><button type="button" id="sample" class="link-button">Load sample</button></div>
+          <p class="helper">Local preview flags common clauses with rules and runs on this ShieldAI server.</p>
+          <div class="checkout">
+            <div class="checkout-heading"><div><h3>{{ 'Zcash payment verification' if testnet and not live else 'Overpay AI report' }}</h3><p class="muted">{{ 'Payment verification only. Overpay is disabled.' if testnet and not live else 'One report per confirmed testnet payment.' }}</p></div><span class="price">{{ price }} TAZ</span></div>
+            {% if testnet %}
+            <div id="invoice" class="invoice" hidden>
+              <img id="payment-qr" alt="Scan this Zcash testnet payment request with your wallet" width="130" height="130">
+              <div class="transfer"><p class="helper">Use a Zcash testnet wallet and send TAZ to this one-time address.</p><code id="payment-address"></code><div class="invoice-links"><a id="wallet-link">Open wallet</a><button type="button" id="copy" class="link-button">Copy address</button></div></div>
+              <p id="payment-status" class="payment-status" role="status">Waiting for confirmation.</p>
+              <button type="button" id="verify" class="secondary">Check payment</button>
+            </div>
+            <button type="button" id="create-invoice" class="secondary" disabled>Create testnet invoice</button>
+            {% if live %}
+            <div id="analyze-controls" hidden>
+              <label class="consent"><input type="checkbox" id="consent"><span>I agree to send the extracted text to Overpay and its upstream inference provider.</span></label>
+              <button type="button" class="primary" id="analyze" disabled>Run Overpay AI analysis <span aria-hidden="true">→</span></button>
+            </div>
+            {% endif %}
+            {% else %}
+            <p class="helper">Checkout and Overpay are disabled on this deployment.</p>
+            {% endif %}
+          </div>
+          <p id="notice" class="notice" role="status" hidden></p>
+        </section>
+
+        <section class="panel report-panel" aria-labelledby="report-title">
+          <div class="report-heading"><h2 id="report-title">Review report</h2><span id="source" class="mode" hidden></span></div>
+          <div class="empty" id="empty">
+            <span class="empty-icon" aria-hidden="true">▤</span><strong>Your report will appear here</strong><p>Run a review to see the summary, risk findings, and next steps.</p>
+          </div>
+          <div id="report" hidden aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+        <div class="privacy-icon" aria-hidden="true">◎</div><div><h2 id="privacy-title">How your data is handled</h2><p>ShieldAI processes uploads in memory. Live analysis sends extracted text to Overpay and its inference provider, where their retention policies apply. The Zcash wallet verifies payment separately. Document text stays off-chain.</p></div>
+      </section>
+      <footer>ShieldAI <span>·</span> Built for Zcash Build Weekend</footer>
+    </div>
+  </main>
+</body>
+</html>
