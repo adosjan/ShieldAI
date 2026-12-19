@@ -205,8 +205,12 @@ if (invoiceButton) {
     const {invoice: existing} = await api('/api/invoices/current');
     if (!existing) return;
     showInvoice(existing);
+    try {
+      await checkPayment();
+    } catch (error) {
+      byId('payment-status').textContent = error.message;
+    }
     if (['submitting', 'ordered', 'delivered'].includes(existing.state)) await pollReport();
-    else await checkPayment();
   });
 }
 if (analyzeButton) {
