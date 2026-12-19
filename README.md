@@ -6,7 +6,7 @@
 
 ## 1. Team
 
-- Project owner and presenter — add the registered team member’s public name before submission.
+- Project repository owner and contact — [@adosjan](https://github.com/adosjan). The event submission should use the participating team members’ registered names.
 - Codex provided substantial AI-assisted implementation, documentation and test development. The initial workspace contained an empty Git repository and a status file. The application uses Flask, pypdf, qrcode, the Overpay buyer API and the zecd wallet RPC. The sample agreement is fictional.
 
 ## 2. Project Description
